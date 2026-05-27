@@ -2,193 +2,256 @@ import streamlit as st
 
 # 페이지 설정
 st.set_page_config(
-    page_title="MBTI 포켓몬 추천기",
-    page_icon="⚡",
+    page_title="MBTI 롤 챔피언 추천기",
+    page_icon="⚔️",
     layout="centered"
 )
 
-# MBTI별 포켓몬 데이터
-mbti_pokemon = {
+# MBTI별 챔피언 데이터
+mbti_champion = {
     "INTJ": {
-        "pokemon": "뮤츠",
-        "emoji": "🧠✨",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png",
-        "description": "전략적이고 지적인 INTJ에게 어울리는 포켓몬! 강력한 정신력과 카리스마를 지닌 뮤츠는 당신의 깊은 통찰력과 닮았어요. 🔮"
+        "champion": "아지르",
+        "emoji": "🏜️👑",
+        "position": "미드라이너",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Azir_0.jpg",
+        "description": "전략적이고 계산적인 INTJ! 모래 병사를 지휘하며 전장을 지배하는 황제 아지르처럼, 당신은 큰 그림을 보며 완벽한 계획을 세우는 마스터마인드예요. 🌪️",
+        "quote": "\"나의 군대가 그대를 무릎 꿇리리라.\" ⚡"
     },
     "INTP": {
-        "pokemon": "폴리곤",
-        "emoji": "💻🔬",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/137.png",
-        "description": "논리적이고 분석적인 INTP에게는 데이터로 이루어진 폴리곤이 딱! 끊임없이 탐구하는 당신과 잘 어울려요. 🧪"
+        "champion": "하이머딩거",
+        "emoji": "🔬💡",
+        "position": "미드/탑",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Heimerdinger_0.jpg",
+        "description": "탐구심 가득한 INTP! 끊임없이 발명하고 연구하는 천재 과학자 헤이메르딩거처럼, 당신은 호기심과 분석력으로 무장한 진정한 학자예요. 🧪",
+        "quote": "\"과학의 승리다!\" 🎓"
     },
     "ENTJ": {
-        "pokemon": "리자몽",
-        "emoji": "🔥👑",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png",
-        "description": "리더십 넘치는 ENTJ! 카리스마 있고 강력한 리자몽처럼 당신은 무리를 이끄는 타고난 지도자예요. 🌟"
+        "champion": "스웨인",
+        "emoji": "🦅👔",
+        "position": "미드/서폿",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Swain_0.jpg",
+        "description": "타고난 지휘관 ENTJ! 녹서스의 대장군 스웨인처럼, 당신은 카리스마와 전략으로 모두를 이끄는 진정한 리더예요. 👑",
+        "quote": "\"승리는 의지의 문제다.\" ⚔️"
     },
     "ENTP": {
-        "pokemon": "겟핸보숭",
-        "emoji": "💡🎭",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/424.png",
-        "description": "재치 있고 창의적인 ENTP! 장난기 많고 영리한 겟핸보숭이 당신의 매력을 잘 표현해줘요. 🎪"
+        "champion": "에코",
+        "emoji": "⏰✨",
+        "position": "미드/정글",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ekko_0.jpg",
+        "description": "혁신적이고 재치 있는 ENTP! 시간을 조작하는 천재 발명가 에코처럼, 당신은 창의적인 아이디어로 세상을 놀라게 하는 사람이에요. 💫",
+        "quote": "\"시간은 내 편이지.\" 🌀"
     },
     "INFJ": {
-        "pokemon": "루나아라",
-        "emoji": "🌙🦋",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/792.png",
-        "description": "신비롭고 통찰력 있는 INFJ에게 어울리는 루나아라! 깊은 직관과 따뜻한 마음을 가진 당신과 닮았어요. ✨"
+        "champion": "소라카",
+        "emoji": "🌙⭐",
+        "position": "서포터",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Soraka_0.jpg",
+        "description": "신비롭고 헌신적인 INFJ! 별의 아이 소라카처럼, 당신은 깊은 통찰력과 따뜻한 마음으로 사람들을 치유하는 영혼이에요. 💫",
+        "quote": "\"별빛이 너를 인도하리라.\" 🌟"
     },
     "INFP": {
-        "pokemon": "이브이",
-        "emoji": "🌸💖",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png",
-        "description": "감성적이고 다재다능한 INFP! 무한한 가능성을 가진 이브이처럼 당신의 마음은 따뜻하고 순수해요. 🦊"
+        "champion": "유미",
+        "emoji": "🐱📖",
+        "position": "서포터",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yuumi_0.jpg",
+        "description": "감성적이고 순수한 INFP! 마법의 책과 함께 모험하는 유미처럼, 당신은 풍부한 상상력과 따뜻한 마음을 가진 몽상가예요. 💕",
+        "quote": "\"북이! 어디 가는 거야?\" 📚"
     },
     "ENFJ": {
-        "pokemon": "푸린",
-        "emoji": "🎤💕",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png",
-        "description": "사람들을 이끄는 따뜻한 ENFJ! 노래로 사람들을 사로잡는 푸린처럼 당신은 매력적인 카리스마를 가졌어요. 🎵"
+        "champion": "라칸",
+        "emoji": "🦚💖",
+        "position": "서포터",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rakan_0.jpg",
+        "description": "매력적이고 사교적인 ENFJ! 화려한 매혹의 무희 라칸처럼, 당신은 사람들의 마음을 사로잡는 카리스마의 소유자예요. ✨",
+        "quote": "\"춤추는 것보다 멋진 건 없지!\" 💃"
     },
     "ENFP": {
-        "pokemon": "피카츄",
-        "emoji": "⚡🌟",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
-        "description": "에너지 넘치고 사랑스러운 ENFP! 모두에게 사랑받는 피카츄처럼 당신은 어디서든 빛나는 존재예요. ✨"
+        "champion": "징크스",
+        "emoji": "💣🎀",
+        "position": "원거리딜러",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
+        "description": "자유분방하고 에너지 넘치는 ENFP! 폭발적인 매력의 징크스처럼, 당신은 어디서든 빛나는 분위기 메이커이자 자유로운 영혼이에요. 🎆",
+        "quote": "\"재미 좀 볼까~?\" 💥"
     },
     "ISTJ": {
-        "pokemon": "거북왕",
-        "emoji": "🛡️📚",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png",
-        "description": "성실하고 책임감 있는 ISTJ! 든든하고 믿음직한 거북왕처럼 당신은 신뢰할 수 있는 사람이에요. 💪"
+        "champion": "가렌",
+        "emoji": "🛡️⚔️",
+        "position": "탑라이너",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
+        "description": "정의롭고 성실한 ISTJ! 데마시아의 정의 가렌처럼, 당신은 원칙을 지키며 묵묵히 자신의 길을 걷는 신뢰의 아이콘이에요. 💪",
+        "quote": "\"데마시아!!!\" 🦁"
     },
     "ISFJ": {
-        "pokemon": "치코리타",
-        "emoji": "🌿🤗",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/152.png",
-        "description": "따뜻하고 헌신적인 ISFJ! 부드럽고 다정한 치코리타처럼 당신은 주변을 편안하게 해주는 사람이에요. 🍃"
+        "champion": "나미",
+        "emoji": "🌊💙",
+        "position": "서포터",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nami_0.jpg",
+        "description": "배려심 깊고 따뜻한 ISFJ! 바다의 부름 나미처럼, 당신은 동료를 보호하며 헌신적으로 돕는 든든한 수호자예요. 🐚",
+        "quote": "\"파도가 모든 것을 정화하리라.\" 🌊"
     },
     "ESTJ": {
-        "pokemon": "괴력몬",
-        "emoji": "💪📋",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/68.png",
-        "description": "조직적이고 강한 리더 ESTJ! 강력하고 듬직한 괴력몬처럼 당신은 목표를 향해 돌진하는 추진력을 가졌어요. 🏋️"
+        "champion": "다리우스",
+        "emoji": "🪓👊",
+        "position": "탑라이너",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg",
+        "description": "강력한 리더십의 ESTJ! 녹서스의 손 다리우스처럼, 당신은 강한 의지와 추진력으로 목표를 달성하는 진정한 챔피언이에요. 🔥",
+        "quote": "\"녹서스를 위하여!\" ⚔️"
     },
     "ESFJ": {
-        "pokemon": "해피너스",
-        "emoji": "💝🌷",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/242.png",
-        "description": "사교적이고 배려심 깊은 ESFJ! 모두를 행복하게 해주는 해피너스처럼 당신은 따뜻한 마음의 소유자예요. 🥰"
+        "champion": "럭스",
+        "emoji": "✨💛",
+        "position": "미드/서폿",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+        "description": "밝고 사교적인 ESFJ! 광명의 아가씨 럭스처럼, 당신은 주변을 환하게 비추며 모두에게 사랑받는 매력적인 사람이에요. 🌟",
+        "quote": "\"빛이 모든 것을 밝히리라!\" ☀️"
     },
     "ISTP": {
-        "pokemon": "루카리오",
-        "emoji": "🥋🔧",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/448.png",
-        "description": "냉철하고 실용적인 ISTP! 침착하고 강력한 루카리오처럼 당신은 문제 해결에 탁월한 능력을 가졌어요. ⚔️"
+        "champion": "제드",
+        "emoji": "🥷⚡",
+        "position": "미드라이너",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zed_0.jpg",
+        "description": "냉철하고 실용적인 ISTP! 그림자의 주인 제드처럼, 당신은 침착함과 빠른 판단력으로 어떤 상황도 해결하는 능력자예요. 🗡️",
+        "quote": "\"그림자는 거짓말하지 않는다.\" 🌑"
     },
     "ISFP": {
-        "pokemon": "이상해꽃",
-        "emoji": "🌺🎨",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png",
-        "description": "예술적이고 자유로운 ISFP! 아름답고 평화로운 이상해꽃처럼 당신은 자연스러운 매력을 가진 사람이에요. 🌷"
+        "champion": "아리",
+        "emoji": "🦊💗",
+        "position": "미드라이너",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+        "description": "예술적이고 감성적인 ISFP! 우아하고 신비로운 구미호 아리처럼, 당신은 자신만의 매력으로 사람들을 사로잡는 자유로운 영혼이에요. 💖",
+        "quote": "\"내 매력에 빠져봐~\" 🌸"
     },
     "ESTP": {
-        "pokemon": "켄타로스",
-        "emoji": "🐂💨",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/128.png",
-        "description": "모험적이고 활동적인 ESTP! 거침없이 달리는 켄타로스처럼 당신은 도전을 즐기는 에너자이저예요. 🏃"
+        "champion": "이즈리얼",
+        "emoji": "🏹💥",
+        "position": "원거리딜러",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_0.jpg",
+        "description": "모험심 가득한 ESTP! 무모한 탐험가 이즈리얼처럼, 당신은 도전을 즐기며 어디든 떠날 준비가 된 자유로운 모험가예요. 🌟",
+        "quote": "\"내가 진짜 이즈리얼이라니까!\" ⚡"
     },
     "ESFP": {
-        "pokemon": "라프라스",
-        "emoji": "🎉🌊",
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/131.png",
-        "description": "밝고 사교적인 ESFP! 모두에게 즐거움을 주는 라프라스처럼 당신은 분위기 메이커의 매력을 가졌어요. 🎶"
+        "champion": "징크스",
+        "emoji": "🎉🎀",
+        "position": "원거리딜러",
+        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sona_0.jpg",
+        "description": "흥 많고 사랑스러운 ESFP! 음악의 명인 소나처럼, 당신은 어디서든 분위기를 띄우고 즐거움을 선사하는 파티의 주인공이에요. 🎵",
+        "quote": "\"♪ ♫ ♪ ♫\" 🎶"
     }
 }
 
 # 커스텀 CSS
 st.markdown("""
 <style>
+    .stApp {
+        background: linear-gradient(135deg, #0f1419 0%, #1e2328 100%);
+    }
     .main-title {
         text-align: center;
         font-size: 3em;
-        background: linear-gradient(90deg, #ff6b9d, #feca57, #48dbfb, #ff6b9d);
+        background: linear-gradient(90deg, #c89b3c, #f0e6d2, #c89b3c);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         font-weight: bold;
         padding: 20px;
+        text-shadow: 0 0 30px rgba(200, 155, 60, 0.5);
     }
     .sub-title {
         text-align: center;
         font-size: 1.2em;
-        color: #666;
+        color: #cdbe91;
         margin-bottom: 30px;
     }
     .result-box {
-        background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+        background: linear-gradient(135deg, #1e2328, #3c3c41);
         padding: 30px;
         border-radius: 20px;
         text-align: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        box-shadow: 0 10px 40px rgba(200, 155, 60, 0.3);
         margin: 20px 0;
+        border: 2px solid #c89b3c;
     }
-    .pokemon-name {
-        font-size: 2.5em;
+    .champion-name {
+        font-size: 2.8em;
         font-weight: bold;
-        color: #2d3436;
+        background: linear-gradient(90deg, #c89b3c, #f0e6d2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 10px 0;
+    }
+    .position-badge {
+        display: inline-block;
+        background: #c89b3c;
+        color: #0f1419;
+        padding: 5px 20px;
+        border-radius: 20px;
+        font-weight: bold;
         margin: 10px 0;
     }
     .description {
         font-size: 1.1em;
-        color: #2d3436;
-        line-height: 1.6;
-        padding: 15px;
-        background-color: rgba(255,255,255,0.5);
+        color: #f0e6d2;
+        line-height: 1.7;
+        padding: 20px;
+        background-color: rgba(0,0,0,0.4);
         border-radius: 15px;
         margin-top: 15px;
+        border-left: 4px solid #c89b3c;
+    }
+    .quote {
+        font-style: italic;
+        color: #c89b3c;
+        font-size: 1.2em;
+        margin-top: 15px;
+        padding: 10px;
     }
     .stButton button {
-        background: linear-gradient(90deg, #ff6b9d, #feca57);
-        color: white;
-        font-size: 1.2em;
+        background: linear-gradient(90deg, #c89b3c, #f0e6d2, #c89b3c);
+        color: #0f1419;
+        font-size: 1.3em;
         font-weight: bold;
         border-radius: 25px;
-        padding: 10px 30px;
+        padding: 12px 35px;
         border: none;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        box-shadow: 0 5px 20px rgba(200, 155, 60, 0.5);
     }
     .stButton button:hover {
-        transform: scale(1.05);
+        transform: scale(1.08);
         transition: 0.3s;
+        box-shadow: 0 8px 25px rgba(200, 155, 60, 0.8);
+    }
+    h3 {
+        color: #f0e6d2 !important;
+    }
+    .stRadio label {
+        color: #cdbe91 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
 # 타이틀
-st.markdown('<div class="main-title">⚡ MBTI 포켓몬 추천기 ⚡</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-title">🌟 당신의 MBTI에 어울리는 포켓몬을 찾아보세요! 🎮</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-title">⚔️ MBTI 롤 챔피언 추천기 ⚔️</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub-title">🏆 소환사여, 그대의 운명의 챔피언을 만나보세요! 🌟</div>', unsafe_allow_html=True)
 
 st.markdown("---")
 
 # MBTI 선택
-st.markdown("### 🔍 당신의 MBTI를 선택해주세요!")
+st.markdown("### 🔮 그대의 MBTI를 선택하라, 소환사여!")
 
 col1, col2 = st.columns(2)
 
 with col1:
-    st.markdown("#### 🧭 외향성 / 내향성")
-    ei = st.radio("", ["E (외향형) 🌟", "I (내향형) 🌙"], key="ei")
+    st.markdown("#### ⚡ 외향성 / 내향성")
+    ei = st.radio(" ", ["E (외향형) 🔥", "I (내향형) 🌙"], key="ei")
     
-    st.markdown("#### 👀 감각 / 직관")
-    sn = st.radio("", ["S (감각형) 🔍", "N (직관형) ✨"], key="sn")
+    st.markdown("#### 👁️ 감각 / 직관")
+    sn = st.radio(" ", ["S (감각형) 🎯", "N (직관형) ✨"], key="sn")
 
 with col2:
-    st.markdown("#### 💭 사고 / 감정")
-    tf = st.radio("", ["T (사고형) 🧠", "F (감정형) 💖"], key="tf")
+    st.markdown("#### 🧠 사고 / 감정")
+    tf = st.radio(" ", ["T (사고형) ⚙️", "F (감정형) 💖"], key="tf")
     
-    st.markdown("#### 📅 판단 / 인식")
-    jp = st.radio("", ["J (판단형) 📋", "P (인식형) 🎨"], key="jp")
+    st.markdown("#### 📜 판단 / 인식")
+    jp = st.radio(" ", ["J (판단형) 🗡️", "P (인식형) 🎨"], key="jp")
 
 # MBTI 조합
 mbti_result = ei[0] + sn[0] + tf[0] + jp[0]
@@ -198,33 +261,36 @@ st.markdown("---")
 # 추천 버튼
 col_btn1, col_btn2, col_btn3 = st.columns([1, 2, 1])
 with col_btn2:
-    if st.button("🎁 내 포켓몬 찾기! 🎁", use_container_width=True):
+    if st.button("⚔️ 내 챔피언 소환하기! ⚔️", use_container_width=True):
         # 폭죽 효과!
         st.balloons()
         st.snow()
         
-        pokemon_info = mbti_pokemon[mbti_result]
+        champion_info = mbti_champion[mbti_result]
         
         st.markdown(f"""
         <div class="result-box">
-            <div style="font-size: 1.5em;">🎊 당신의 MBTI는 <b>{mbti_result}</b>! 🎊</div>
-            <div style="font-size: 2em; margin: 15px 0;">{pokemon_info['emoji']}</div>
-            <div class="pokemon-name">{pokemon_info['pokemon']}</div>
+            <div style="font-size: 1.5em; color: #f0e6d2;">🎊 소환사님의 MBTI는 <b style="color:#c89b3c;">{mbti_result}</b>! 🎊</div>
+            <div style="font-size: 2.5em; margin: 15px 0;">{champion_info['emoji']}</div>
+            <div class="champion-name">{champion_info['champion']}</div>
+            <div class="position-badge">📍 {champion_info['position']}</div>
         </div>
         """, unsafe_allow_html=True)
         
-        # 포켓몬 이미지
-        col_img1, col_img2, col_img3 = st.columns([1, 2, 1])
-        with col_img2:
-            st.image(pokemon_info['image'], use_container_width=True)
+        # 챔피언 스플래시 아트
+        st.image(champion_info['image'], use_container_width=True)
         
         st.markdown(f"""
         <div class="description">
-            {pokemon_info['description']}
+            {champion_info['description']}
+            <div class="quote">{champion_info['quote']}</div>
         </div>
         """, unsafe_allow_html=True)
         
-        st.success(f"✨ {mbti_result} 트레이너님, {pokemon_info['pokemon']}와 함께 모험을 떠나보세요! 🚀")
+        st.success(f"🏆 {mbti_result} 소환사님, **{champion_info['champion']}**과(와) 함께 협곡을 정복하세요! 🌟 GLHF! 🎮")
+        
+        st.markdown("---")
+        st.markdown("<div style='text-align: center; color: #c89b3c; font-size: 1.1em;'>⚡ 승리의 여신이 그대와 함께하기를! ⚡</div>", unsafe_allow_html=True)
 
 st.markdown("---")
-st.markdown("<div style='text-align: center; color: #999;'>💫 Made with ❤️ for 당곡고 학생들 💫</div>", unsafe_allow_html=True)
+st.markdown("<div style='text-align: center; color: #5b5a56;'>🎮 Made with ❤️ for 당곡고 소환사들 🎮</div>", unsafe_allow_html=True)
