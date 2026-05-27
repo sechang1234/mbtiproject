@@ -130,100 +130,119 @@ mbti_champion = {
         "quote": "\"내가 진짜 이즈리얼이라니까!\" ⚡"
     },
     "ESFP": {
-        "champion": "징크스",
-        "emoji": "🎉🎀",
-        "position": "원거리딜러",
+        "champion": "소나",
+        "emoji": "🎉🎵",
+        "position": "서포터",
         "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sona_0.jpg",
-        "description": "흥 많고 사랑스러운 ESFP! 음악의 명인 소나처럼, 당신은 어디서든 분위기를 띄우고 즐거움을 선사하는 파티의 주인공이에요. 🎵",
+        "description": "흥 많고 사랑스러운 ESFP! 음악의 명인 소나처럼, 당신은 어디서든 분위기를 띄우고 즐거움을 선사하는 파티의 주인공이에요. 🎶",
         "quote": "\"♪ ♫ ♪ ♫\" 🎶"
     }
 }
 
-# 커스텀 CSS
+# 커스텀 CSS - 밝고 화사한 테마로 변경!
 st.markdown("""
 <style>
     .stApp {
-        background: linear-gradient(135deg, #0f1419 0%, #1e2328 100%);
+        background: linear-gradient(135deg, #fff5f7 0%, #fef3e7 50%, #fffbe6 100%);
     }
     .main-title {
         text-align: center;
         font-size: 3em;
-        background: linear-gradient(90deg, #c89b3c, #f0e6d2, #c89b3c);
+        background: linear-gradient(90deg, #ff6b9d, #ffa502, #ff6348);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         font-weight: bold;
         padding: 20px;
-        text-shadow: 0 0 30px rgba(200, 155, 60, 0.5);
     }
     .sub-title {
         text-align: center;
-        font-size: 1.2em;
-        color: #cdbe91;
+        font-size: 1.3em;
+        color: #5f3dc4;
         margin-bottom: 30px;
+        font-weight: 600;
     }
     .result-box {
-        background: linear-gradient(135deg, #1e2328, #3c3c41);
+        background: linear-gradient(135deg, #ffffff, #fff9e6);
         padding: 30px;
-        border-radius: 20px;
+        border-radius: 25px;
         text-align: center;
-        box-shadow: 0 10px 40px rgba(200, 155, 60, 0.3);
+        box-shadow: 0 10px 40px rgba(255, 107, 157, 0.25);
         margin: 20px 0;
-        border: 2px solid #c89b3c;
+        border: 3px solid #ffd93d;
     }
     .champion-name {
-        font-size: 2.8em;
+        font-size: 3em;
         font-weight: bold;
-        background: linear-gradient(90deg, #c89b3c, #f0e6d2);
+        background: linear-gradient(90deg, #ff6b9d, #ffa502);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        margin: 10px 0;
+        margin: 15px 0;
     }
     .position-badge {
         display: inline-block;
-        background: #c89b3c;
-        color: #0f1419;
-        padding: 5px 20px;
+        background: linear-gradient(90deg, #ffa502, #ff6348);
+        color: white;
+        padding: 8px 25px;
         border-radius: 20px;
         font-weight: bold;
         margin: 10px 0;
+        font-size: 1.1em;
+        box-shadow: 0 4px 10px rgba(255, 165, 2, 0.3);
     }
     .description {
-        font-size: 1.1em;
-        color: #f0e6d2;
-        line-height: 1.7;
+        font-size: 1.15em;
+        color: #2d3436;
+        line-height: 1.8;
         padding: 20px;
-        background-color: rgba(0,0,0,0.4);
+        background-color: #ffffff;
         border-radius: 15px;
         margin-top: 15px;
-        border-left: 4px solid #c89b3c;
+        border-left: 5px solid #ff6b9d;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     }
     .quote {
         font-style: italic;
-        color: #c89b3c;
-        font-size: 1.2em;
+        color: #ff6348;
+        font-size: 1.25em;
         margin-top: 15px;
         padding: 10px;
+        font-weight: 600;
     }
     .stButton button {
-        background: linear-gradient(90deg, #c89b3c, #f0e6d2, #c89b3c);
-        color: #0f1419;
+        background: linear-gradient(90deg, #ff6b9d, #ffa502);
+        color: white;
         font-size: 1.3em;
         font-weight: bold;
         border-radius: 25px;
         padding: 12px 35px;
         border: none;
-        box-shadow: 0 5px 20px rgba(200, 155, 60, 0.5);
+        box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
     }
     .stButton button:hover {
         transform: scale(1.08);
         transition: 0.3s;
-        box-shadow: 0 8px 25px rgba(200, 155, 60, 0.8);
+        box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
     }
     h3 {
-        color: #f0e6d2 !important;
+        color: #5f3dc4 !important;
+        font-weight: bold;
+    }
+    h4 {
+        color: #2d3436 !important;
     }
     .stRadio label {
-        color: #cdbe91 !important;
+        color: #2d3436 !important;
+        font-weight: 500;
+    }
+    .stRadio > div {
+        background-color: #ffffff;
+        padding: 10px;
+        border-radius: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    hr {
+        border-color: #ffd93d !important;
+        border-width: 2px !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -270,7 +289,7 @@ with col_btn2:
         
         st.markdown(f"""
         <div class="result-box">
-            <div style="font-size: 1.5em; color: #f0e6d2;">🎊 소환사님의 MBTI는 <b style="color:#c89b3c;">{mbti_result}</b>! 🎊</div>
+            <div style="font-size: 1.5em; color: #2d3436;">🎊 소환사님의 MBTI는 <b style="color:#ff6b9d;">{mbti_result}</b>! 🎊</div>
             <div style="font-size: 2.5em; margin: 15px 0;">{champion_info['emoji']}</div>
             <div class="champion-name">{champion_info['champion']}</div>
             <div class="position-badge">📍 {champion_info['position']}</div>
@@ -290,7 +309,7 @@ with col_btn2:
         st.success(f"🏆 {mbti_result} 소환사님, **{champion_info['champion']}**과(와) 함께 협곡을 정복하세요! 🌟 GLHF! 🎮")
         
         st.markdown("---")
-        st.markdown("<div style='text-align: center; color: #c89b3c; font-size: 1.1em;'>⚡ 승리의 여신이 그대와 함께하기를! ⚡</div>", unsafe_allow_html=True)
+        st.markdown("<div style='text-align: center; color: #ff6b9d; font-size: 1.2em; font-weight: bold;'>⚡ 승리의 여신이 그대와 함께하기를! ⚡</div>", unsafe_allow_html=True)
 
 st.markdown("---")
-st.markdown("<div style='text-align: center; color: #5b5a56;'>🎮 Made with ❤️ for 당곡고 소환사들 🎮</div>", unsafe_allow_html=True)
+st.markdown("<div style='text-align: center; color: #868e96;'>🎮 Made with ❤️ for 당곡고 소환사들 🎮</div>", unsafe_allow_html=True)
