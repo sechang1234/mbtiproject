@@ -1,4 +1,5 @@
 import streamlit as st
+import random
 
 # 페이지 설정
 st.set_page_config(
@@ -7,139 +8,155 @@ st.set_page_config(
     layout="centered"
 )
 
-# MBTI별 챔피언 데이터
+# MBTI별 챔피언 데이터 (영문 ID 추가)
 mbti_champion = {
     "INTJ": {
         "champion": "아지르",
+        "id": "Azir",
         "emoji": "🏜️👑",
         "position": "미드라이너",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Azir_0.jpg",
+        "skins": [0, 2, 6, 13],  # 스킨 번호
         "description": "전략적이고 계산적인 INTJ! 모래 병사를 지휘하며 전장을 지배하는 황제 아지르처럼, 당신은 큰 그림을 보며 완벽한 계획을 세우는 마스터마인드예요. 🌪️",
         "quote": "\"나의 군대가 그대를 무릎 꿇리리라.\" ⚡"
     },
     "INTP": {
         "champion": "하이머딩거",
+        "id": "Heimerdinger",
         "emoji": "🔬💡",
         "position": "미드/탑",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Heimerdinger_0.jpg",
+        "skins": [0, 3, 7, 11],
         "description": "탐구심 가득한 INTP! 끊임없이 발명하고 연구하는 천재 과학자 헤이메르딩거처럼, 당신은 호기심과 분석력으로 무장한 진정한 학자예요. 🧪",
         "quote": "\"과학의 승리다!\" 🎓"
     },
     "ENTJ": {
         "champion": "스웨인",
+        "id": "Swain",
         "emoji": "🦅👔",
         "position": "미드/서폿",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Swain_0.jpg",
+        "skins": [0, 3, 6, 8],
         "description": "타고난 지휘관 ENTJ! 녹서스의 대장군 스웨인처럼, 당신은 카리스마와 전략으로 모두를 이끄는 진정한 리더예요. 👑",
         "quote": "\"승리는 의지의 문제다.\" ⚔️"
     },
     "ENTP": {
         "champion": "에코",
+        "id": "Ekko",
         "emoji": "⏰✨",
         "position": "미드/정글",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ekko_0.jpg",
+        "skins": [0, 1, 4, 8],
         "description": "혁신적이고 재치 있는 ENTP! 시간을 조작하는 천재 발명가 에코처럼, 당신은 창의적인 아이디어로 세상을 놀라게 하는 사람이에요. 💫",
         "quote": "\"시간은 내 편이지.\" 🌀"
     },
     "INFJ": {
         "champion": "소라카",
+        "id": "Soraka",
         "emoji": "🌙⭐",
         "position": "서포터",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Soraka_0.jpg",
+        "skins": [0, 5, 7, 10],
         "description": "신비롭고 헌신적인 INFJ! 별의 아이 소라카처럼, 당신은 깊은 통찰력과 따뜻한 마음으로 사람들을 치유하는 영혼이에요. 💫",
         "quote": "\"별빛이 너를 인도하리라.\" 🌟"
     },
     "INFP": {
         "champion": "유미",
+        "id": "Yuumi",
         "emoji": "🐱📖",
         "position": "서포터",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yuumi_0.jpg",
+        "skins": [0, 1, 2, 5],
         "description": "감성적이고 순수한 INFP! 마법의 책과 함께 모험하는 유미처럼, 당신은 풍부한 상상력과 따뜻한 마음을 가진 몽상가예요. 💕",
         "quote": "\"북이! 어디 가는 거야?\" 📚"
     },
     "ENFJ": {
         "champion": "라칸",
+        "id": "Rakan",
         "emoji": "🦚💖",
         "position": "서포터",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Rakan_0.jpg",
+        "skins": [0, 1, 3, 6],
         "description": "매력적이고 사교적인 ENFJ! 화려한 매혹의 무희 라칸처럼, 당신은 사람들의 마음을 사로잡는 카리스마의 소유자예요. ✨",
         "quote": "\"춤추는 것보다 멋진 건 없지!\" 💃"
     },
     "ENFP": {
         "champion": "징크스",
+        "id": "Jinx",
         "emoji": "💣🎀",
         "position": "원거리딜러",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
+        "skins": [0, 4, 7, 10],
         "description": "자유분방하고 에너지 넘치는 ENFP! 폭발적인 매력의 징크스처럼, 당신은 어디서든 빛나는 분위기 메이커이자 자유로운 영혼이에요. 🎆",
         "quote": "\"재미 좀 볼까~?\" 💥"
     },
     "ISTJ": {
         "champion": "가렌",
+        "id": "Garen",
         "emoji": "🛡️⚔️",
         "position": "탑라이너",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
+        "skins": [0, 3, 5, 9],
         "description": "정의롭고 성실한 ISTJ! 데마시아의 정의 가렌처럼, 당신은 원칙을 지키며 묵묵히 자신의 길을 걷는 신뢰의 아이콘이에요. 💪",
         "quote": "\"데마시아!!!\" 🦁"
     },
     "ISFJ": {
         "champion": "나미",
+        "id": "Nami",
         "emoji": "🌊💙",
         "position": "서포터",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nami_0.jpg",
+        "skins": [0, 1, 3, 6],
         "description": "배려심 깊고 따뜻한 ISFJ! 바다의 부름 나미처럼, 당신은 동료를 보호하며 헌신적으로 돕는 든든한 수호자예요. 🐚",
         "quote": "\"파도가 모든 것을 정화하리라.\" 🌊"
     },
     "ESTJ": {
         "champion": "다리우스",
+        "id": "Darius",
         "emoji": "🪓👊",
         "position": "탑라이너",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg",
+        "skins": [0, 3, 5, 8],
         "description": "강력한 리더십의 ESTJ! 녹서스의 손 다리우스처럼, 당신은 강한 의지와 추진력으로 목표를 달성하는 진정한 챔피언이에요. 🔥",
         "quote": "\"녹서스를 위하여!\" ⚔️"
     },
     "ESFJ": {
         "champion": "럭스",
+        "id": "Lux",
         "emoji": "✨💛",
         "position": "미드/서폿",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+        "skins": [0, 3, 7, 14],
         "description": "밝고 사교적인 ESFJ! 광명의 아가씨 럭스처럼, 당신은 주변을 환하게 비추며 모두에게 사랑받는 매력적인 사람이에요. 🌟",
         "quote": "\"빛이 모든 것을 밝히리라!\" ☀️"
     },
     "ISTP": {
         "champion": "제드",
+        "id": "Zed",
         "emoji": "🥷⚡",
         "position": "미드라이너",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zed_0.jpg",
+        "skins": [0, 2, 4, 7],
         "description": "냉철하고 실용적인 ISTP! 그림자의 주인 제드처럼, 당신은 침착함과 빠른 판단력으로 어떤 상황도 해결하는 능력자예요. 🗡️",
         "quote": "\"그림자는 거짓말하지 않는다.\" 🌑"
     },
     "ISFP": {
         "champion": "아리",
+        "id": "Ahri",
         "emoji": "🦊💗",
         "position": "미드라이너",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+        "skins": [0, 5, 10, 15],
         "description": "예술적이고 감성적인 ISFP! 우아하고 신비로운 구미호 아리처럼, 당신은 자신만의 매력으로 사람들을 사로잡는 자유로운 영혼이에요. 💖",
         "quote": "\"내 매력에 빠져봐~\" 🌸"
     },
     "ESTP": {
         "champion": "이즈리얼",
+        "id": "Ezreal",
         "emoji": "🏹💥",
         "position": "원거리딜러",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_0.jpg",
+        "skins": [0, 3, 7, 11],
         "description": "모험심 가득한 ESTP! 무모한 탐험가 이즈리얼처럼, 당신은 도전을 즐기며 어디든 떠날 준비가 된 자유로운 모험가예요. 🌟",
         "quote": "\"내가 진짜 이즈리얼이라니까!\" ⚡"
     },
     "ESFP": {
         "champion": "소나",
+        "id": "Sona",
         "emoji": "🎉🎵",
         "position": "서포터",
-        "image": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sona_0.jpg",
+        "skins": [0, 2, 5, 8],
         "description": "흥 많고 사랑스러운 ESFP! 음악의 명인 소나처럼, 당신은 어디서든 분위기를 띄우고 즐거움을 선사하는 파티의 주인공이에요. 🎶",
         "quote": "\"♪ ♫ ♪ ♫\" 🎶"
     }
 }
 
-# 커스텀 CSS - 밝고 화사한 테마로 변경!
+# 커스텀 CSS
 st.markdown("""
 <style>
     .stApp {
@@ -208,6 +225,19 @@ st.markdown("""
         padding: 10px;
         font-weight: 600;
     }
+    .gallery-title {
+        text-align: center;
+        font-size: 1.8em;
+        color: #5f3dc4;
+        font-weight: bold;
+        margin: 30px 0 15px 0;
+    }
+    .skin-caption {
+        text-align: center;
+        color: #5f3dc4;
+        font-weight: bold;
+        margin-top: 5px;
+    }
     .stButton button {
         background: linear-gradient(90deg, #ff6b9d, #ffa502);
         color: white;
@@ -240,12 +270,29 @@ st.markdown("""
         border-radius: 15px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
+    img {
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
     hr {
         border-color: #ffd93d !important;
         border-width: 2px !important;
     }
 </style>
 """, unsafe_allow_html=True)
+
+# 이미지 URL 생성 함수
+def get_splash_url(champ_id, skin_num=0):
+    """챔피언 스플래시 아트 URL"""
+    return f"https://ddragon.leagueoflegends.com/cdn/img/champion/splash/{champ_id}_{skin_num}.jpg"
+
+def get_loading_url(champ_id, skin_num=0):
+    """챔피언 로딩 화면 일러스트 URL (세로형)"""
+    return f"https://ddragon.leagueoflegends.com/cdn/img/champion/loading/{champ_id}_{skin_num}.jpg"
+
+def get_icon_url(champ_id):
+    """챔피언 아이콘 URL"""
+    return f"https://ddragon.leagueoflegends.com/cdn/14.1.1/img/champion/{champ_id}.png"
 
 # 타이틀
 st.markdown('<div class="main-title">⚔️ MBTI 롤 챔피언 추천기 ⚔️</div>', unsafe_allow_html=True)
@@ -286,7 +333,9 @@ with col_btn2:
         st.snow()
         
         champion_info = mbti_champion[mbti_result]
+        champ_id = champion_info['id']
         
+        # 🏆 결과 박스 (챔피언 아이콘 포함)
         st.markdown(f"""
         <div class="result-box">
             <div style="font-size: 1.5em; color: #2d3436;">🎊 소환사님의 MBTI는 <b style="color:#ff6b9d;">{mbti_result}</b>! 🎊</div>
@@ -296,15 +345,37 @@ with col_btn2:
         </div>
         """, unsafe_allow_html=True)
         
-        # 챔피언 스플래시 아트
-        st.image(champion_info['image'], use_container_width=True)
+        # 🎨 메인 스플래시 아트 (기본 스킨)
+        st.markdown('<div class="gallery-title">🌟 운명의 챔피언 등장! 🌟</div>', unsafe_allow_html=True)
+        st.image(get_splash_url(champ_id, 0), use_container_width=True)
         
+        # 💬 설명과 명대사
         st.markdown(f"""
         <div class="description">
             {champion_info['description']}
             <div class="quote">{champion_info['quote']}</div>
         </div>
         """, unsafe_allow_html=True)
+        
+        # 🖼️ 챔피언 일러스트 갤러리 (스킨 3종)
+        st.markdown('<div class="gallery-title">🎨 챔피언 일러스트 갤러리 🎨</div>', unsafe_allow_html=True)
+        
+        skin_list = champion_info['skins'][1:4]  # 첫 번째(기본) 제외, 3개
+        cols = st.columns(3)
+        skin_labels = ["✨ 스킨 1", "💎 스킨 2", "🌟 스킨 3"]
+        
+        for idx, (col, skin_num, label) in enumerate(zip(cols, skin_list, skin_labels)):
+            with col:
+                try:
+                    st.image(get_loading_url(champ_id, skin_num), use_container_width=True)
+                    st.markdown(f'<div class="skin-caption">{label}</div>', unsafe_allow_html=True)
+                except:
+                    pass
+        
+        # 🎬 가로 풀샷 스플래시 (랜덤 스킨)
+        random_skin = random.choice(champion_info['skins'][1:])
+        st.markdown('<div class="gallery-title">🎬 시네마틱 스플래시 아트 🎬</div>', unsafe_allow_html=True)
+        st.image(get_splash_url(champ_id, random_skin), use_container_width=True)
         
         st.success(f"🏆 {mbti_result} 소환사님, **{champion_info['champion']}**과(와) 함께 협곡을 정복하세요! 🌟 GLHF! 🎮")
         
